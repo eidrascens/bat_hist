@@ -26,7 +26,7 @@ def format_minutes(time_min: float) -> str:
         ) if time_min > 60.0 else f"{time_min} min"
 
 
-def analyze_bat(file: Path) -> None:
+def analyze_bat(file: Path, lim_p: int, curr_bat_p: int) -> None:
     with open(file, "r", encoding="utf-8") as bat_file:
         bat_hist: list[str] = bat_file.readlines()
 
@@ -56,7 +56,8 @@ def analyze_bat(file: Path) -> None:
     bat_info_arr.reverse()
 
     time_delta_arr: list[float] = []
-    for i in range(0, len(bat_info_arr)):
+    print(bat_info_arr)
+    for i in range(1, len(bat_info_arr)):
         time_i: dt = dt.strptime(bat_info_arr[i-1][1], FMT)
         time_f: dt = dt.strptime(bat_info_arr[i][1], FMT)
         time_f = time_f + timedelta(hours=24) if time_f < time_i else time_f
@@ -104,7 +105,8 @@ def analyze_bat(file: Path) -> None:
             "Mean % Consumed / Minute = {:.2f}%\n"
             "Median % Consumed / Minute = {:.2f}%\n"
             "Total Time Used (Clean) = {}\n"
-            "Total Time Used (Gross) = {}"
+            "Total Time Used (Gross) = {}\n"
+            "Battery: Limit, Current, Used = {}%, {}%, {}%"
         ).format(
             time_delta_out.tolist(),
             mean_time_delta,
@@ -112,7 +114,8 @@ def analyze_bat(file: Path) -> None:
             1 / mean_time_delta,
             1 / median_time_delta,
             total_time_used_clean,
-            total_time_used_raw
+            total_time_used_raw,
+            lim_p, curr_bat_p, lim_p - curr_bat_p
         )
     )
 
@@ -121,10 +124,11 @@ def main() -> None:
     temp_file: Path = CWD / "bat.temp"
     BAT_DIR: str = "/var/lib/upower/history-charge-ASUS_Battery-63.dat"
 
+    LIM_P: int = 80 # limit percent
     curr_bat_p: int = int(round(sensors_battery().percent, 0))
-    diff: int = 80 - curr_bat_p
+    diff_p: int = LIM_P - curr_bat_p
 
-    get_lines: int = diff + int(round(curr_bat_p / diff, 0))
+    get_lines: int = diff_p + int(round(curr_bat_p / diff_p, 0))
 
     CMD: str = " ".join(
             [
@@ -152,7 +156,7 @@ def main() -> None:
     except (SystemError, CalledProcessError) as _:
         print(f"Encountered an error excuting {CMD}")
     else:
-        analyze_bat(temp_file)
+        analyze_bat(temp_file, LIM_P, curr_bat_p)
         remove(temp_file)
 
 
