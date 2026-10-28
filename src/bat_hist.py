@@ -27,6 +27,8 @@ def format_minutes(time_min: float) -> str:
 
 
 def analyze_bat(file: Path, lim_p: int, curr_bat_p: int) -> None:
+    diff_p: int = lim_p - curr_bat_p
+
     with open(file, "r", encoding="utf-8") as bat_file:
         bat_hist: list[str] = bat_file.readlines()
 
@@ -100,6 +102,7 @@ def analyze_bat(file: Path, lim_p: int, curr_bat_p: int) -> None:
     print(
         (
             "Outliers removed: {}\n"
+            "Minute / 1% = {:.2f} min\n"
             "Median Minute / 1% = {:.2f} min\n"
             "Mean Minute / 1% = {:.2f} min\n"
             "Mean % Consumed / Minute = {:.2f}%\n"
@@ -109,13 +112,14 @@ def analyze_bat(file: Path, lim_p: int, curr_bat_p: int) -> None:
             "Battery: Limit, Current, Used = {}%, {}%, {}%"
         ).format(
             time_delta_out.tolist(),
+            sum(clean_time_delta_arr) / diff_p,
             mean_time_delta,
             median_time_delta,
             1 / mean_time_delta,
             1 / median_time_delta,
             total_time_used_clean,
             total_time_used_raw,
-            lim_p, curr_bat_p, lim_p - curr_bat_p
+            lim_p, curr_bat_p, diff_p
         )
     )
 
