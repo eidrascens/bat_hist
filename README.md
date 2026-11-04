@@ -69,3 +69,13 @@ Total Time Used (Clean) (THRESHOLD = 2.0) = 01 hr 20 min (80.60 min)
 Total Time Used (Gross) = 04 hr 24 min (264.63 min)
 Battery: Limit, Current, Used = 80%, 71%, 9%
 ```
+
+# Contributing
+
+This software was written purely by AI (Actual Intelligence) and without
+any assistance—even in the most remote manner—from *clankers*.
+
+Any contributions that used or received—in any form, even infinitesimal—
+assistance from any LLM, shall declare its use with a Git trailer `Assisted
+by: <LLM> (<SCOPE_OF_ASSISTANCE>)`. Undeclared but apparent use of LLM
+will lead to ban in this repository.
