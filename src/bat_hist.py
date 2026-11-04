@@ -94,14 +94,27 @@ def analyze_bat(file: Path, lim_p: int, curr_bat_p: int) -> None:
             )
         )
 
-    clean_time_delta_arr, time_delta_out = remove_outliers(
+    (
+        clean_time_delta_HIGH_THRESH,
+        time_delta_out_HIGH_THRESH,
+        clean_time_delta_LOW_THRESH,
+        time_delta_out_LOW_THRESH
+    ) = remove_outliers(
             np.array(time_delta_arr)
         )
-    mean_time_delta: float = mean(clean_time_delta_arr)
-    median_time_delta: float = median(clean_time_delta_arr)
-    total_time_used_clean: str = format_minutes(
-            sum(clean_time_delta_arr)
+
+    mean_time_delta_HIGH_THRESH: float = mean(clean_time_delta_HIGH_THRESH)
+    median_time_delta_HIGH_THRESH: float = median(clean_time_delta_HIGH_THRESH)
+    total_time_used_clean_HIGH_THRESH: str = format_minutes(
+            sum(clean_time_delta_HIGH_THRESH)
         )
+
+    mean_time_delta_LOW_THRESH: float = mean(clean_time_delta_LOW_THRESH)
+    median_time_delta_LOW_THRESH: float = mean(clean_time_delta_LOW_THRESH)
+    total_time_used_clean_LOW_THRESH: str = format_minutes(
+            sum(clean_time_delta_LOW_THRESH)
+        )
+
     total_time_used_raw: str = format_minutes(
             sum(time_delta_arr)
         )
