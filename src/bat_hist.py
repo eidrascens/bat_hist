@@ -10,13 +10,20 @@ from psutil import sensors_battery
 import numpy as np
 
 
-def remove_outliers(data: list[float]) -> tuple[np.array, np.array]:
+def remove_outliers(data: list[float]) -> tuple[
+        np.array, np.array, np.array, np.array
+    ]:
     THRESHOLD_MAX: float = 7.0
     THRESHOLD_MIN: float = 2.0
     d = np.abs(data - np.median(data))
     m = np.median(d)
     s = d / m if m else np.zeros(len(d))
-    return (data[s < THRESHOLD], data[s > THRESHOLD])
+    return (
+        data[s < THRESHOLD_MAX],
+        data[s > THRESHOLD_MAX],
+        data[s < THRESHOLD_MIN],
+        data[s > THRESHOLD_MIN]
+    )
 
 
 def format_minutes(time_min: float) -> str:
