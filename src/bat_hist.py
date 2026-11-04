@@ -11,7 +11,8 @@ import numpy as np
 
 
 def remove_outliers(data: list[float]) -> tuple[np.array, np.array]:
-    THRESHOLD: float = 3
+    THRESHOLD_MAX: float = 7.0
+    THRESHOLD_MIN: float = 2.0
     d = np.abs(data - np.median(data))
     m = np.median(d)
     s = d / m if m else np.zeros(len(d))
