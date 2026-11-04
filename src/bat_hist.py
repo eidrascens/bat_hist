@@ -119,26 +119,45 @@ def analyze_bat(file: Path, lim_p: int, curr_bat_p: int) -> None:
             sum(time_delta_arr)
         )
 
-    print("=" * get_terminal_size()[0])
     print(
         (
-            "Outliers removed: {}\n"
-            "Minute / 1% = {:.2f} min\n"
-            "Median Minute / 1% = {:.2f} min\n"
-            "Mean Minute / 1% = {:.2f} min\n"
-            "Mean % Consumed / Minute = {:.2f}%\n"
-            "Median % Consumed / Minute = {:.2f}%\n"
-            "Total Time Used (Clean) = {}\n"
+            "{}\n"
+            "Outliers removed (THRESHOLD = 7.5): {}\n"
+            "Minute / 1% (THRESHOLD = 7.5) = {:.2f} min\n"
+            "Mean Minute / 1% (THRESHOLD = 7.5) = {:.2f} min\n"
+            "Median Minute / 1% (THRESHOLD = 7.5) = {:.2f} min\n"
+            "Mean % Consumed / Minute (THRESHOLD = 7.5) = {:.2f}%\n"
+            "Median % Consumed / Minute (THRESHOLD = 7.5) = {:.2f}%\n"
+            "Total Time Used (Clean) (THRESHOLD = 7.5) = {}\n"
+            "{}\n"
+            "Outliers removed (THRESHOLD = 2.0): {}\n"
+            "Minute / 1% (THRESHOLD = 2.0) = {:.2f} min\n"
+            "Mean Minute / 1% (THRESHOLD = 2.0) = {:.2f} min\n"
+            "Median Minute / 1% (THRESHOLD = 2.0) = {:.2f} min\n"
+            "Mean % Consumed / Minute (THRESHOLD = 2.0) = {:.2f}% \n"
+            "Median % Consumed / Minute (THRESHOLD = 2.0) = {:.2f}%\n"
+            "Total Time Used (Clean) (THRESHOLD = 2.0) = {}\n"
+            "{}\n"
             "Total Time Used (Gross) = {}\n"
             "Battery: Limit, Current, Used = {}%, {}%, {}%"
         ).format(
-            time_delta_out.tolist(),
-            sum(clean_time_delta_arr) / diff_p,
-            mean_time_delta,
-            median_time_delta,
-            1 / mean_time_delta,
-            1 / median_time_delta,
-            total_time_used_clean,
+            "=" * get_terminal_size()[0],
+            sorted(time_delta_out_HIGH_THRESH.tolist()),
+            sum(clean_time_delta_HIGH_THRESH) / diff_p,
+            mean_time_delta_HIGH_THRESH,
+            median_time_delta_HIGH_THRESH,
+            1 / mean_time_delta_HIGH_THRESH,
+            1 / median_time_delta_HIGH_THRESH,
+            total_time_used_clean_HIGH_THRESH,
+            "*" * int(get_terminal_size()[0] / 2),
+            sorted(time_delta_out_LOW_THRESH.tolist()),
+            sum(clean_time_delta_LOW_THRESH) / diff_p,
+            mean_time_delta_LOW_THRESH,
+            median_time_delta_LOW_THRESH,
+            1 / mean_time_delta_LOW_THRESH,
+            1 / median_time_delta_LOW_THRESH,
+            total_time_used_clean_LOW_THRESH,
+            "*" * int(get_terminal_size()[0] / 2),
             total_time_used_raw,
             lim_p, curr_bat_p, diff_p
         )
