@@ -203,9 +203,10 @@ def main() -> None:
         call(
             CMD,
             shell=True,
-            stdin=DEVNULL,
-            stdout=DEVNULL,
-            stderr=DEVNULL
+            timeout=5,
+            stdin=DEVNULL
+            #stdout=DEVNULL,
+            #stderr=DEVNULL
         )
     except (SystemError, CalledProcessError) as _:
         print(f"Encountered an error excuting {CMD}")
