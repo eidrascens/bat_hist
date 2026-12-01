@@ -1,11 +1,12 @@
 from datetime import datetime as dt, timedelta
-from os import get_terminal_size, remove
+from os import get_terminal_size, remove, getenv
 from os.path import dirname, realpath
 from pathlib import Path
 from statistics import mean, median
 from subprocess import CalledProcessError, DEVNULL, call
 
 from psutil import sensors_battery
+from dotenv import load_dotenv
 
 import numpy as np
 
@@ -164,7 +165,11 @@ def analyze_bat(file: Path, lim_p: int, curr_bat_p: int) -> None:
     )
 
 def main() -> None:
+    load_dotenv(Path.home() / ".local" / "my_secrets" / "my_secrets.env")
+    SUDO_PW: str = getenv("SUDO_PW")
+
     CWD: Path = Path(dirname(realpath(__file__)))
+
     temp_file: Path = CWD / "bat.temp"
     BAT_DIR: str = "/var/lib/upower/history-charge-ASUS_Battery-63.dat"
 
@@ -176,6 +181,11 @@ def main() -> None:
 
     CMD: str = " ".join(
             [
+                "echo",
+                SUDO_PW,
+                "|",
+                "sudo",
+                "-S",
                 "tail",
                 "-n",
                 f"{get_lines}",
