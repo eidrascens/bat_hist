@@ -43,24 +43,27 @@ def analyze_bat(file: Path, lim_p: int, curr_bat_p: int) -> None:
     bat_info_arr: list[tuple[float, str]] = []
 
     for line in bat_hist[::-1]:
-        bat_stat: str = line[34:].strip()
-        bat_p: float = round(float(line[27:34].strip()), 2)
-        log_time: str = line[6:17].strip()
+        try:
+            bat_stat: str = line[34:].strip()
+            bat_p: float = round(float(line[27:34].strip()), 2)
+            log_time: str = line[6:17].strip()
 
-        #print(bat_p)
-        if (
-            (
-                bat_stat in [
-                        "discharging",
-                        "pending-charge"
-                    ]
-                ) and (bat_p > 0.0)
-            ):
-            bat_info_arr.append(
-                (bat_p, log_time)
-            )
-        if int(bat_p) == 80:
-            break
+            #print(bat_p)
+            if (
+                (
+                    bat_stat in [
+                            "discharging",
+                            "pending-charge"
+                        ]
+                    ) and (bat_p > 0.0)
+                ):
+                bat_info_arr.append(
+                    (bat_p, log_time)
+                )
+            if int(bat_p) == 80:
+                break
+        except ValueError as verr_:
+            pass
 
     FMT = "%H:%M:%S"
     bat_info_arr.reverse()
