@@ -213,9 +213,12 @@ def main() -> None:
         print(
             f"{err_}: Likely due to sudo waiting for password."
         )
+    except KeyboardInterrupt as kerr_:
+        print(f"{kerr_}: Interrupted.")
+    except ValueError as verr_:
+        print(f"{verr_}: Seems like you are charging?")
     else:
         analyze_bat(temp_file, LIM_P, curr_bat_p)
         remove(temp_file)
-
 
 main()
