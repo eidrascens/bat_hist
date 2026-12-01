@@ -3,8 +3,7 @@ from os import get_terminal_size, remove, getenv
 from os.path import dirname, realpath
 from pathlib import Path
 from statistics import mean, median
-from subprocess import CalledProcessError, DEVNULL, call
-
+from subprocess import CalledProcessError, DEVNULL, call, TimeoutExpired
 from psutil import sensors_battery
 from dotenv import load_dotenv
 
@@ -210,6 +209,10 @@ def main() -> None:
         )
     except (SystemError, CalledProcessError) as _:
         print(f"Encountered an error excuting {CMD}")
+    except TimeoutExpired as err_:
+        print(
+            f"{err_}: Likely due to sudo waiting for password."
+        )
     else:
         analyze_bat(temp_file, LIM_P, curr_bat_p)
         remove(temp_file)
